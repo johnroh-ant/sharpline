@@ -13,7 +13,9 @@ on:
   push:
     paths: ["site/**"]
 permissions: { contents: write, pages: write, id-token: write }
-concurrency: { group: daily, cancel-in-progress: false }
+concurrency:
+  group: daily
+  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' }}
 jobs:
   run:
     runs-on: ubuntu-latest
